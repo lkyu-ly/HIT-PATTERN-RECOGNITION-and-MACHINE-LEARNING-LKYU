@@ -1,0 +1,60 @@
+AlexNet, ./img/alex.png
+数据集的均值: tensor([0.5459, 0.5288, 0.5022])
+数据集的标准差: tensor([0.2424, 0.2393, 0.2409])
+Epoch [1/25],   Loss: 6.6940,   Val Loss: 4.1680,       Val Acc: 0.1015
+Epoch [2/25],   Loss: 4.0412,   Val Loss: 3.8898,       Val Acc: 0.1580
+Epoch [3/25],   Loss: 3.6069,   Val Loss: 3.5983,       Val Acc: 0.2618
+Epoch [4/25],   Loss: 3.2278,   Val Loss: 2.9658,       Val Acc: 0.3414
+Epoch [5/25],   Loss: 2.9907,   Val Loss: 2.8318,       Val Acc: 0.3691
+Epoch [6/25],   Loss: 2.7637,   Val Loss: 2.5462,       Val Acc: 0.4141
+Epoch [7/25],   Loss: 2.5010,   Val Loss: 2.3497,       Val Acc: 0.4591
+Epoch [8/25],   Loss: 2.3141,   Val Loss: 2.2209,       Val Acc: 0.4913
+Epoch [9/25],   Loss: 2.0825,   Val Loss: 1.9584,       Val Acc: 0.5479
+Epoch [10/25],  Loss: 1.8851,   Val Loss: 1.8567,       Val Acc: 0.5802
+Epoch [11/25],  Loss: 1.6467,   Val Loss: 1.7117,       Val Acc: 0.5975
+Epoch [12/25],  Loss: 1.4799,   Val Loss: 1.6253,       Val Acc: 0.6298
+Epoch [13/25],  Loss: 1.3904,   Val Loss: 1.6248,       Val Acc: 0.6182
+Epoch [14/25],  Loss: 1.2982,   Val Loss: 1.5340,       Val Acc: 0.6355
+Epoch [15/25],  Loss: 1.2381,   Val Loss: 1.5280,       Val Acc: 0.6471
+Epoch [16/25],  Loss: 1.1194,   Val Loss: 1.5501,       Val Acc: 0.6413
+Epoch [17/25],  Loss: 1.0939,   Val Loss: 1.5044,       Val Acc: 0.6436
+Epoch [18/25],  Loss: 1.0428,   Val Loss: 1.4814,       Val Acc: 0.6551
+Epoch [19/25],  Loss: 0.9267,   Val Loss: 1.4818,       Val Acc: 0.6505
+Epoch [20/25],  Loss: 0.8769,   Val Loss: 1.4831,       Val Acc: 0.6505
+Epoch [21/25],  Loss: 0.7857,   Val Loss: 1.4121,       Val Acc: 0.6644
+Epoch [22/25],  Loss: 0.7056,   Val Loss: 1.4096,       Val Acc: 0.6701
+Epoch [23/25],  Loss: 0.6654,   Val Loss: 1.4413,       Val Acc: 0.6724
+Epoch [24/25],  Loss: 0.6236,   Val Loss: 1.4144,       Val Acc: 0.6632
+Epoch [25/25],  Loss: 0.5820,   Val Loss: 1.4058,       Val Acc: 0.6782
+Test Loss: 1.3787, Test Accuracy: 0.6847
+
+ResNet18 ./img/resnet.png
+数据集的均值: tensor([0.5459, 0.5288, 0.5022])
+数据集的标准差: tensor([0.2424, 0.2393, 0.2409])
+Model: ResNet18
+Epoch [1/25],   Loss: 3.8209,   Val Loss: 6.9375,       Val Acc: 0.1361
+Epoch [2/25],   Loss: 3.2778,   Val Loss: 3.6000,       Val Acc: 0.2157
+Epoch [3/25],   Loss: 3.0153,   Val Loss: 3.4661,       Val Acc: 0.2572
+Epoch [4/25],   Loss: 2.7148,   Val Loss: 2.9872,       Val Acc: 0.3403
+Epoch [5/25],   Loss: 2.4545,   Val Loss: 3.2294,       Val Acc: 0.2987
+Epoch [6/25],   Loss: 2.1808,   Val Loss: 2.9337,       Val Acc: 0.3668
+Epoch [7/25],   Loss: 1.9152,   Val Loss: 2.6130,       Val Acc: 0.3864
+Epoch [8/25],   Loss: 1.7631,   Val Loss: 2.1140,       Val Acc: 0.4925
+Epoch [9/25],   Loss: 1.5040,   Val Loss: 2.8012,       Val Acc: 0.3945
+Epoch [10/25],  Loss: 1.4090,   Val Loss: 2.1490,       Val Acc: 0.4833
+Epoch [11/25],  Loss: 1.3067,   Val Loss: 2.6543,       Val Acc: 0.3829
+Epoch [12/25],  Loss: 1.1654,   Val Loss: 2.0262,       Val Acc: 0.5317
+Epoch [13/25],  Loss: 0.8181,   Val Loss: 1.3184,       Val Acc: 0.6863
+Epoch [14/25],  Loss: 0.6210,   Val Loss: 1.4367,       Val Acc: 0.6471
+Epoch [15/25],  Loss: 0.5327,   Val Loss: 1.2911,       Val Acc: 0.6655
+Epoch [16/25],  Loss: 0.4649,   Val Loss: 2.0017,       Val Acc: 0.5490
+Epoch [17/25],  Loss: 0.4372,   Val Loss: 1.7065,       Val Acc: 0.5963
+Epoch [18/25],  Loss: 0.3684,   Val Loss: 1.2845,       Val Acc: 0.6759
+Epoch [19/25],  Loss: 0.2361,   Val Loss: 1.3158,       Val Acc: 0.6655
+Epoch [20/25],  Loss: 0.2300,   Val Loss: 1.6121,       Val Acc: 0.6367
+Epoch [21/25],  Loss: 0.1082,   Val Loss: 0.9387,       Val Acc: 0.7636
+Epoch [22/25],  Loss: 0.0368,   Val Loss: 0.8720,       Val Acc: 0.7809
+Epoch [23/25],  Loss: 0.0302,   Val Loss: 0.8839,       Val Acc: 0.7866
+Epoch [24/25],  Loss: 0.0220,   Val Loss: 0.8774,       Val Acc: 0.7866
+Epoch [25/25],  Loss: 0.0136,   Val Loss: 0.8569,       Val Acc: 0.7878
+Test Loss: 0.9246, Test Accuracy: 0.7779

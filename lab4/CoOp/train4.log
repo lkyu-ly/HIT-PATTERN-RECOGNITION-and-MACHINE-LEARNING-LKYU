@@ -1,0 +1,1018 @@
+Setting fixed seed: 1
+***************
+** Arguments **
+***************
+backbone: 
+config_file: configs/trainers/CoOp/rn50.yaml
+dataset_config_file: configs/datasets/caltech101.yaml
+eval_only: False
+head: 
+load_epoch: None
+model_dir: 
+no_train: False
+opts: ['TRAINER.COOP.N_CTX', '16', 'TRAINER.COOP.CSC', 'False', 'TRAINER.COOP.CLASS_TOKEN_POSITION', 'end', 'DATASET.NUM_SHOTS', '4']
+output_dir: output/caltech101/CoOp/rn50_4shots/nctx16_cscFalse_ctpend/seed1
+resume: 
+root: ./
+seed: 1
+source_domains: None
+target_domains: None
+trainer: CoOp
+transforms: None
+************
+** Config **
+************
+DATALOADER:
+  K_TRANSFORMS: 1
+  NUM_WORKERS: 8
+  RETURN_IMG0: False
+  TEST:
+    BATCH_SIZE: 100
+    SAMPLER: SequentialSampler
+  TRAIN_U:
+    BATCH_SIZE: 32
+    N_DOMAIN: 0
+    N_INS: 16
+    SAME_AS_X: True
+    SAMPLER: RandomSampler
+  TRAIN_X:
+    BATCH_SIZE: 64
+    N_DOMAIN: 0
+    N_INS: 16
+    SAMPLER: RandomSampler
+DATASET:
+  ALL_AS_UNLABELED: False
+  CIFAR_C_LEVEL: 1
+  CIFAR_C_TYPE: 
+  NAME: Caltech101
+  NUM_LABELED: -1
+  NUM_SHOTS: 4
+  ROOT: ./
+  SOURCE_DOMAINS: ()
+  STL10_FOLD: -1
+  SUBSAMPLE_CLASSES: all
+  TARGET_DOMAINS: ()
+  VAL_PERCENT: 0.1
+INPUT:
+  COLORJITTER_B: 0.4
+  COLORJITTER_C: 0.4
+  COLORJITTER_H: 0.1
+  COLORJITTER_S: 0.4
+  CROP_PADDING: 4
+  CUTOUT_LEN: 16
+  CUTOUT_N: 1
+  GB_K: 21
+  GB_P: 0.5
+  GN_MEAN: 0.0
+  GN_STD: 0.15
+  INTERPOLATION: bicubic
+  NO_TRANSFORM: False
+  PIXEL_MEAN: [0.48145466, 0.4578275, 0.40821073]
+  PIXEL_STD: [0.26862954, 0.26130258, 0.27577711]
+  RANDAUGMENT_M: 10
+  RANDAUGMENT_N: 2
+  RGS_P: 0.2
+  RRCROP_SCALE: (0.08, 1.0)
+  SIZE: (224, 224)
+  TRANSFORMS: ('random_resized_crop', 'random_flip', 'normalize')
+MODEL:
+  BACKBONE:
+    NAME: RN50
+    PRETRAINED: True
+  HEAD:
+    ACTIVATION: relu
+    BN: True
+    DROPOUT: 0.0
+    HIDDEN_LAYERS: ()
+    NAME: 
+  INIT_WEIGHTS: 
+OPTIM:
+  ADAM_BETA1: 0.9
+  ADAM_BETA2: 0.999
+  BASE_LR_MULT: 0.1
+  GAMMA: 0.1
+  LR: 0.002
+  LR_SCHEDULER: cosine
+  MAX_EPOCH: 20
+  MOMENTUM: 0.9
+  NAME: sgd
+  NEW_LAYERS: ()
+  RMSPROP_ALPHA: 0.99
+  SGD_DAMPNING: 0
+  SGD_NESTEROV: False
+  STAGED_LR: False
+  STEPSIZE: (-1,)
+  WARMUP_CONS_LR: 1e-05
+  WARMUP_EPOCH: 1
+  WARMUP_MIN_LR: 1e-05
+  WARMUP_RECOUNT: True
+  WARMUP_TYPE: constant
+  WEIGHT_DECAY: 0.0005
+OUTPUT_DIR: output/caltech101/CoOp/rn50_4shots/nctx16_cscFalse_ctpend/seed1
+RESUME: 
+SEED: 1
+TEST:
+  COMPUTE_CMAT: False
+  EVALUATOR: Classification
+  FINAL_MODEL: last_step
+  NO_TEST: False
+  PER_CLASS_RESULT: False
+  SPLIT: test
+TRAIN:
+  CHECKPOINT_FREQ: 0
+  COUNT_ITER: train_x
+  PRINT_FREQ: 5
+TRAINER:
+  CDAC:
+    CLASS_LR_MULTI: 10
+    P_THRESH: 0.95
+    RAMPUP_COEF: 30
+    RAMPUP_ITRS: 1000
+    STRONG_TRANSFORMS: ()
+    TOPK_MATCH: 5
+  COCOOP:
+    CTX_INIT: 
+    N_CTX: 16
+    PREC: fp16
+  COOP:
+    CLASS_TOKEN_POSITION: end
+    CSC: False
+    CTX_INIT: 
+    N_CTX: 16
+    PREC: fp16
+  CROSSGRAD:
+    ALPHA_D: 0.5
+    ALPHA_F: 0.5
+    EPS_D: 1.0
+    EPS_F: 1.0
+  DAEL:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 0.5
+  DAELDG:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 0.5
+  DDAIG:
+    ALPHA: 0.5
+    CLAMP: False
+    CLAMP_MAX: 1.0
+    CLAMP_MIN: -1.0
+    G_ARCH: 
+    LMDA: 0.3
+    WARMUP: 0
+  DOMAINMIX:
+    ALPHA: 1.0
+    BETA: 1.0
+    TYPE: crossdomain
+  ENTMIN:
+    LMDA: 0.001
+  FIXMATCH:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 1.0
+  M3SDA:
+    LMDA: 0.5
+    N_STEP_F: 4
+  MCD:
+    N_STEP_F: 4
+  MEANTEACHER:
+    EMA_ALPHA: 0.999
+    RAMPUP: 5
+    WEIGHT_U: 1.0
+  MIXMATCH:
+    MIXUP_BETA: 0.75
+    RAMPUP: 20000
+    TEMP: 2.0
+    WEIGHT_U: 100.0
+  MME:
+    LMDA: 0.1
+  NAME: CoOp
+  SE:
+    CONF_THRE: 0.95
+    EMA_ALPHA: 0.999
+    RAMPUP: 300
+USE_CUDA: True
+VERBOSE: True
+VERSION: 1
+Collecting env info ...
+** System info **
+PyTorch version: 2.4.1+cu124
+Is debug build: False
+CUDA used to build PyTorch: 12.4
+ROCM used to build PyTorch: N/A
+
+OS: Debian GNU/Linux trixie/sid (x86_64)
+GCC version: (Debian 14.2.0-7) 14.2.0
+Clang version: 16.0.6 (27+b1)
+CMake version: version 3.30.5
+Libc version: glibc-2.40
+
+Python version: 3.9.19 (main, May  6 2024, 19:43:03)  [GCC 11.2.0] (64-bit runtime)
+Python platform: Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.40
+Is CUDA available: True
+CUDA runtime version: Could not collect
+CUDA_MODULE_LOADING set to: LAZY
+GPU models and configuration: GPU 0: NVIDIA GeForce RTX 4060 Ti
+Nvidia driver version: 566.03
+cuDNN version: Could not collect
+HIP runtime version: N/A
+MIOpen runtime version: N/A
+Is XNNPACK available: True
+
+CPU:
+Architecture:                       x86_64
+CPU op-mode(s):                     32-bit, 64-bit
+Address sizes:                      48 bits physical, 48 bits virtual
+Byte Order:                         Little Endian
+CPU(s):                             12
+On-line CPU(s) list:                0-11
+Vendor ID:                          AuthenticAMD
+Model name:                         AMD Ryzen 5 7500F 6-Core Processor
+CPU family:                         25
+Model:                              97
+Thread(s) per core:                 2
+Core(s) per socket:                 6
+Socket(s):                          1
+Stepping:                           2
+BogoMIPS:                           10380.29
+Flags:                              fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm
+Virtualization:                     AMD-V
+Hypervisor vendor:                  Microsoft
+Virtualization type:                full
+L1d cache:                          192 KiB (6 instances)
+L1i cache:                          192 KiB (6 instances)
+L2 cache:                           6 MiB (6 instances)
+L3 cache:                           32 MiB (1 instance)
+Vulnerability Gather data sampling: Not affected
+Vulnerability Itlb multihit:        Not affected
+Vulnerability L1tf:                 Not affected
+Vulnerability Mds:                  Not affected
+Vulnerability Meltdown:             Not affected
+Vulnerability Mmio stale data:      Not affected
+Vulnerability Retbleed:             Not affected
+Vulnerability Spec rstack overflow: Mitigation; safe RET
+Vulnerability Spec store bypass:    Mitigation; Speculative Store Bypass disabled via prctl and seccomp
+Vulnerability Spectre v1:           Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:           Mitigation; Retpolines, IBPB conditional, IBRS_FW, STIBP always-on, RSB filling, PBRSB-eIBRS Not affected
+Vulnerability Srbds:                Not affected
+Vulnerability Tsx async abort:      Not affected
+
+Versions of relevant libraries:
+[pip3] flake8==3.7.9
+[pip3] numpy==1.26.3
+[pip3] torch==2.4.1+cu124
+[pip3] torch-tb-profiler==0.4.3
+[pip3] torchaudio==2.4.1+cpu
+[pip3] torchvision==0.19.1+cu124
+[pip3] triton==3.0.0
+[conda] numpy                     1.26.3                   pypi_0    pypi
+[conda] torch                     2.4.1+cu124              pypi_0    pypi
+[conda] torch-tb-profiler         0.4.3                    pypi_0    pypi
+[conda] torchaudio                2.4.1+cpu                pypi_0    pypi
+[conda] torchvision               0.19.1+cu124             pypi_0    pypi
+[conda] triton                    3.0.0                    pypi_0    pypi
+        Pillow (10.2.0)
+
+Loading trainer: CoOp
+Loading dataset: Caltech101
+Reading split from /home/lkyu/AI-Learning/pattern-recognition/lab4/CoOp/caltech-101/split_zhou_Caltech101.json
+Creating a 4-shot dataset
+Creating a 4-shot dataset
+Saving preprocessed few-shot data to /home/lkyu/AI-Learning/pattern-recognition/lab4/CoOp/caltech-101/split_fewshot/shot_4-seed_1.pkl
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ----------
+Dataset    Caltech101
+# classes  100
+# train_x  400
+# val      400
+# test     2,465
+---------  ----------
+Loading CLIP (backbone: RN50)
+Building custom CLIP
+Initializing a generic context
+Initial context: "X X X X X X X X X X X X X X X X"
+Number of context words (tokens): 16
+Turning off gradients in both the image and the text encoder
+Loading evaluator: Classification
+No checkpoint found, train from scratch
+Initialize tensorboard (log_dir=output/caltech101/CoOp/rn50_4shots/nctx16_cscFalse_ctpend/seed1/tensorboard)
+epoch [1/20] batch [5/6] time 0.171 (0.555) data 0.000 (0.062) loss 2.8945 (3.2359) acc 48.4375 (38.7500) lr 1.0000e-05 eta 0:01:03
+epoch [2/20] batch [5/6] time 0.172 (0.218) data 0.000 (0.047) loss 1.4609 (1.7832) acc 60.9375 (60.3125) lr 2.0000e-03 eta 0:00:23
+epoch [3/20] batch [5/6] time 0.171 (0.224) data 0.000 (0.052) loss 1.3320 (1.4174) acc 54.6875 (59.6875) lr 1.9877e-03 eta 0:00:23
+epoch [4/20] batch [5/6] time 0.173 (0.217) data 0.000 (0.046) loss 1.1895 (1.2998) acc 67.1875 (65.0000) lr 1.9511e-03 eta 0:00:21
+epoch [5/20] batch [5/6] time 0.171 (0.215) data 0.000 (0.044) loss 0.9736 (1.2226) acc 65.6250 (65.6250) lr 1.8910e-03 eta 0:00:19
+epoch [6/20] batch [5/6] time 0.170 (0.216) data 0.000 (0.045) loss 1.6279 (1.2707) acc 60.9375 (66.8750) lr 1.8090e-03 eta 0:00:18
+epoch [7/20] batch [5/6] time 0.171 (0.217) data 0.000 (0.046) loss 1.1279 (1.0576) acc 73.4375 (69.3750) lr 1.7071e-03 eta 0:00:17
+epoch [8/20] batch [5/6] time 0.170 (0.223) data 0.000 (0.052) loss 1.2168 (1.1140) acc 59.3750 (68.1250) lr 1.5878e-03 eta 0:00:16
+epoch [9/20] batch [5/6] time 0.182 (0.224) data 0.000 (0.051) loss 1.0645 (1.0368) acc 70.3125 (70.3125) lr 1.4540e-03 eta 0:00:15
+epoch [10/20] batch [5/6] time 0.172 (0.227) data 0.000 (0.056) loss 1.0898 (1.0552) acc 68.7500 (71.8750) lr 1.3090e-03 eta 0:00:13
+epoch [11/20] batch [5/6] time 0.171 (0.222) data 0.000 (0.050) loss 1.0498 (0.9490) acc 75.0000 (74.6875) lr 1.1564e-03 eta 0:00:12
+epoch [12/20] batch [5/6] time 0.170 (0.226) data 0.000 (0.055) loss 0.9409 (1.0125) acc 71.8750 (70.3125) lr 1.0000e-03 eta 0:00:11
+epoch [13/20] batch [5/6] time 0.171 (0.219) data 0.000 (0.047) loss 0.9409 (1.0635) acc 71.8750 (70.3125) lr 8.4357e-04 eta 0:00:09
+epoch [14/20] batch [5/6] time 0.172 (0.223) data 0.000 (0.052) loss 1.1963 (1.2029) acc 67.1875 (68.4375) lr 6.9098e-04 eta 0:00:08
+epoch [15/20] batch [5/6] time 0.174 (0.218) data 0.000 (0.045) loss 0.8838 (0.9437) acc 82.8125 (76.5625) lr 5.4601e-04 eta 0:00:06
+epoch [16/20] batch [5/6] time 0.171 (0.218) data 0.000 (0.046) loss 1.1025 (1.1088) acc 68.7500 (70.9375) lr 4.1221e-04 eta 0:00:05
+epoch [17/20] batch [5/6] time 0.172 (0.223) data 0.000 (0.052) loss 1.1621 (1.0853) acc 68.7500 (70.9375) lr 2.9289e-04 eta 0:00:04
+epoch [18/20] batch [5/6] time 0.171 (0.227) data 0.000 (0.055) loss 0.9189 (0.9778) acc 65.6250 (72.1875) lr 1.9098e-04 eta 0:00:02
+epoch [19/20] batch [5/6] time 0.172 (0.220) data 0.000 (0.048) loss 1.4160 (1.0653) acc 64.0625 (70.3125) lr 1.0899e-04 eta 0:00:01
+epoch [20/20] batch [5/6] time 0.173 (0.225) data 0.000 (0.053) loss 1.2529 (1.1377) acc 70.3125 (71.5625) lr 4.8943e-05 eta 0:00:00
+Checkpoint saved to output/caltech101/CoOp/rn50_4shots/nctx16_cscFalse_ctpend/seed1/prompt_learner/model.pth.tar-20
+Finish training
+Deploy the last-epoch model
+Evaluate on the *test* set
+=> result
+* total: 2,465
+* correct: 2,197
+* accuracy: 89.1%
+* error: 10.9%
+* macro_f1: 84.5%
+Elapsed: 0:00:34
+Setting fixed seed: 2
+***************
+** Arguments **
+***************
+backbone: 
+config_file: configs/trainers/CoOp/rn50.yaml
+dataset_config_file: configs/datasets/caltech101.yaml
+eval_only: False
+head: 
+load_epoch: None
+model_dir: 
+no_train: False
+opts: ['TRAINER.COOP.N_CTX', '16', 'TRAINER.COOP.CSC', 'False', 'TRAINER.COOP.CLASS_TOKEN_POSITION', 'end', 'DATASET.NUM_SHOTS', '4']
+output_dir: output/caltech101/CoOp/rn50_4shots/nctx16_cscFalse_ctpend/seed2
+resume: 
+root: ./
+seed: 2
+source_domains: None
+target_domains: None
+trainer: CoOp
+transforms: None
+************
+** Config **
+************
+DATALOADER:
+  K_TRANSFORMS: 1
+  NUM_WORKERS: 8
+  RETURN_IMG0: False
+  TEST:
+    BATCH_SIZE: 100
+    SAMPLER: SequentialSampler
+  TRAIN_U:
+    BATCH_SIZE: 32
+    N_DOMAIN: 0
+    N_INS: 16
+    SAME_AS_X: True
+    SAMPLER: RandomSampler
+  TRAIN_X:
+    BATCH_SIZE: 64
+    N_DOMAIN: 0
+    N_INS: 16
+    SAMPLER: RandomSampler
+DATASET:
+  ALL_AS_UNLABELED: False
+  CIFAR_C_LEVEL: 1
+  CIFAR_C_TYPE: 
+  NAME: Caltech101
+  NUM_LABELED: -1
+  NUM_SHOTS: 4
+  ROOT: ./
+  SOURCE_DOMAINS: ()
+  STL10_FOLD: -1
+  SUBSAMPLE_CLASSES: all
+  TARGET_DOMAINS: ()
+  VAL_PERCENT: 0.1
+INPUT:
+  COLORJITTER_B: 0.4
+  COLORJITTER_C: 0.4
+  COLORJITTER_H: 0.1
+  COLORJITTER_S: 0.4
+  CROP_PADDING: 4
+  CUTOUT_LEN: 16
+  CUTOUT_N: 1
+  GB_K: 21
+  GB_P: 0.5
+  GN_MEAN: 0.0
+  GN_STD: 0.15
+  INTERPOLATION: bicubic
+  NO_TRANSFORM: False
+  PIXEL_MEAN: [0.48145466, 0.4578275, 0.40821073]
+  PIXEL_STD: [0.26862954, 0.26130258, 0.27577711]
+  RANDAUGMENT_M: 10
+  RANDAUGMENT_N: 2
+  RGS_P: 0.2
+  RRCROP_SCALE: (0.08, 1.0)
+  SIZE: (224, 224)
+  TRANSFORMS: ('random_resized_crop', 'random_flip', 'normalize')
+MODEL:
+  BACKBONE:
+    NAME: RN50
+    PRETRAINED: True
+  HEAD:
+    ACTIVATION: relu
+    BN: True
+    DROPOUT: 0.0
+    HIDDEN_LAYERS: ()
+    NAME: 
+  INIT_WEIGHTS: 
+OPTIM:
+  ADAM_BETA1: 0.9
+  ADAM_BETA2: 0.999
+  BASE_LR_MULT: 0.1
+  GAMMA: 0.1
+  LR: 0.002
+  LR_SCHEDULER: cosine
+  MAX_EPOCH: 20
+  MOMENTUM: 0.9
+  NAME: sgd
+  NEW_LAYERS: ()
+  RMSPROP_ALPHA: 0.99
+  SGD_DAMPNING: 0
+  SGD_NESTEROV: False
+  STAGED_LR: False
+  STEPSIZE: (-1,)
+  WARMUP_CONS_LR: 1e-05
+  WARMUP_EPOCH: 1
+  WARMUP_MIN_LR: 1e-05
+  WARMUP_RECOUNT: True
+  WARMUP_TYPE: constant
+  WEIGHT_DECAY: 0.0005
+OUTPUT_DIR: output/caltech101/CoOp/rn50_4shots/nctx16_cscFalse_ctpend/seed2
+RESUME: 
+SEED: 2
+TEST:
+  COMPUTE_CMAT: False
+  EVALUATOR: Classification
+  FINAL_MODEL: last_step
+  NO_TEST: False
+  PER_CLASS_RESULT: False
+  SPLIT: test
+TRAIN:
+  CHECKPOINT_FREQ: 0
+  COUNT_ITER: train_x
+  PRINT_FREQ: 5
+TRAINER:
+  CDAC:
+    CLASS_LR_MULTI: 10
+    P_THRESH: 0.95
+    RAMPUP_COEF: 30
+    RAMPUP_ITRS: 1000
+    STRONG_TRANSFORMS: ()
+    TOPK_MATCH: 5
+  COCOOP:
+    CTX_INIT: 
+    N_CTX: 16
+    PREC: fp16
+  COOP:
+    CLASS_TOKEN_POSITION: end
+    CSC: False
+    CTX_INIT: 
+    N_CTX: 16
+    PREC: fp16
+  CROSSGRAD:
+    ALPHA_D: 0.5
+    ALPHA_F: 0.5
+    EPS_D: 1.0
+    EPS_F: 1.0
+  DAEL:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 0.5
+  DAELDG:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 0.5
+  DDAIG:
+    ALPHA: 0.5
+    CLAMP: False
+    CLAMP_MAX: 1.0
+    CLAMP_MIN: -1.0
+    G_ARCH: 
+    LMDA: 0.3
+    WARMUP: 0
+  DOMAINMIX:
+    ALPHA: 1.0
+    BETA: 1.0
+    TYPE: crossdomain
+  ENTMIN:
+    LMDA: 0.001
+  FIXMATCH:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 1.0
+  M3SDA:
+    LMDA: 0.5
+    N_STEP_F: 4
+  MCD:
+    N_STEP_F: 4
+  MEANTEACHER:
+    EMA_ALPHA: 0.999
+    RAMPUP: 5
+    WEIGHT_U: 1.0
+  MIXMATCH:
+    MIXUP_BETA: 0.75
+    RAMPUP: 20000
+    TEMP: 2.0
+    WEIGHT_U: 100.0
+  MME:
+    LMDA: 0.1
+  NAME: CoOp
+  SE:
+    CONF_THRE: 0.95
+    EMA_ALPHA: 0.999
+    RAMPUP: 300
+USE_CUDA: True
+VERBOSE: True
+VERSION: 1
+Collecting env info ...
+** System info **
+PyTorch version: 2.4.1+cu124
+Is debug build: False
+CUDA used to build PyTorch: 12.4
+ROCM used to build PyTorch: N/A
+
+OS: Debian GNU/Linux trixie/sid (x86_64)
+GCC version: (Debian 14.2.0-7) 14.2.0
+Clang version: 16.0.6 (27+b1)
+CMake version: version 3.30.5
+Libc version: glibc-2.40
+
+Python version: 3.9.19 (main, May  6 2024, 19:43:03)  [GCC 11.2.0] (64-bit runtime)
+Python platform: Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.40
+Is CUDA available: True
+CUDA runtime version: Could not collect
+CUDA_MODULE_LOADING set to: LAZY
+GPU models and configuration: GPU 0: NVIDIA GeForce RTX 4060 Ti
+Nvidia driver version: 566.03
+cuDNN version: Could not collect
+HIP runtime version: N/A
+MIOpen runtime version: N/A
+Is XNNPACK available: True
+
+CPU:
+Architecture:                       x86_64
+CPU op-mode(s):                     32-bit, 64-bit
+Address sizes:                      48 bits physical, 48 bits virtual
+Byte Order:                         Little Endian
+CPU(s):                             12
+On-line CPU(s) list:                0-11
+Vendor ID:                          AuthenticAMD
+Model name:                         AMD Ryzen 5 7500F 6-Core Processor
+CPU family:                         25
+Model:                              97
+Thread(s) per core:                 2
+Core(s) per socket:                 6
+Socket(s):                          1
+Stepping:                           2
+BogoMIPS:                           10380.29
+Flags:                              fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm
+Virtualization:                     AMD-V
+Hypervisor vendor:                  Microsoft
+Virtualization type:                full
+L1d cache:                          192 KiB (6 instances)
+L1i cache:                          192 KiB (6 instances)
+L2 cache:                           6 MiB (6 instances)
+L3 cache:                           32 MiB (1 instance)
+Vulnerability Gather data sampling: Not affected
+Vulnerability Itlb multihit:        Not affected
+Vulnerability L1tf:                 Not affected
+Vulnerability Mds:                  Not affected
+Vulnerability Meltdown:             Not affected
+Vulnerability Mmio stale data:      Not affected
+Vulnerability Retbleed:             Not affected
+Vulnerability Spec rstack overflow: Mitigation; safe RET
+Vulnerability Spec store bypass:    Mitigation; Speculative Store Bypass disabled via prctl and seccomp
+Vulnerability Spectre v1:           Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:           Mitigation; Retpolines, IBPB conditional, IBRS_FW, STIBP always-on, RSB filling, PBRSB-eIBRS Not affected
+Vulnerability Srbds:                Not affected
+Vulnerability Tsx async abort:      Not affected
+
+Versions of relevant libraries:
+[pip3] flake8==3.7.9
+[pip3] numpy==1.26.3
+[pip3] torch==2.4.1+cu124
+[pip3] torch-tb-profiler==0.4.3
+[pip3] torchaudio==2.4.1+cpu
+[pip3] torchvision==0.19.1+cu124
+[pip3] triton==3.0.0
+[conda] numpy                     1.26.3                   pypi_0    pypi
+[conda] torch                     2.4.1+cu124              pypi_0    pypi
+[conda] torch-tb-profiler         0.4.3                    pypi_0    pypi
+[conda] torchaudio                2.4.1+cpu                pypi_0    pypi
+[conda] torchvision               0.19.1+cu124             pypi_0    pypi
+[conda] triton                    3.0.0                    pypi_0    pypi
+        Pillow (10.2.0)
+
+Loading trainer: CoOp
+Loading dataset: Caltech101
+Reading split from /home/lkyu/AI-Learning/pattern-recognition/lab4/CoOp/caltech-101/split_zhou_Caltech101.json
+Creating a 4-shot dataset
+Creating a 4-shot dataset
+Saving preprocessed few-shot data to /home/lkyu/AI-Learning/pattern-recognition/lab4/CoOp/caltech-101/split_fewshot/shot_4-seed_2.pkl
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ----------
+Dataset    Caltech101
+# classes  100
+# train_x  400
+# val      400
+# test     2,465
+---------  ----------
+Loading CLIP (backbone: RN50)
+Building custom CLIP
+Initializing a generic context
+Initial context: "X X X X X X X X X X X X X X X X"
+Number of context words (tokens): 16
+Turning off gradients in both the image and the text encoder
+Loading evaluator: Classification
+No checkpoint found, train from scratch
+Initialize tensorboard (log_dir=output/caltech101/CoOp/rn50_4shots/nctx16_cscFalse_ctpend/seed2/tensorboard)
+epoch [1/20] batch [5/6] time 0.172 (0.577) data 0.000 (0.099) loss 2.9395 (2.8937) acc 50.0000 (48.4375) lr 1.0000e-05 eta 0:01:06
+epoch [2/20] batch [5/6] time 0.173 (0.230) data 0.000 (0.057) loss 1.8379 (1.8605) acc 53.1250 (57.1875) lr 2.0000e-03 eta 0:00:25
+epoch [3/20] batch [5/6] time 0.173 (0.223) data 0.000 (0.051) loss 1.4668 (1.2421) acc 59.3750 (65.9375) lr 1.9877e-03 eta 0:00:22
+epoch [4/20] batch [5/6] time 0.171 (0.230) data 0.000 (0.057) loss 1.0869 (1.2594) acc 62.5000 (65.0000) lr 1.9511e-03 eta 0:00:22
+epoch [5/20] batch [5/6] time 0.184 (0.243) data 0.000 (0.059) loss 1.3057 (1.2109) acc 62.5000 (66.5625) lr 1.8910e-03 eta 0:00:22
+epoch [6/20] batch [5/6] time 0.177 (0.242) data 0.000 (0.064) loss 0.8994 (1.1098) acc 79.6875 (69.6875) lr 1.8090e-03 eta 0:00:20
+epoch [7/20] batch [5/6] time 0.174 (0.234) data 0.000 (0.060) loss 1.0234 (0.9809) acc 68.7500 (72.1875) lr 1.7071e-03 eta 0:00:18
+epoch [8/20] batch [5/6] time 0.174 (0.230) data 0.000 (0.057) loss 1.0967 (1.0932) acc 70.3125 (68.7500) lr 1.5878e-03 eta 0:00:16
+epoch [9/20] batch [5/6] time 0.174 (0.245) data 0.000 (0.067) loss 1.2549 (1.1959) acc 64.0625 (67.1875) lr 1.4540e-03 eta 0:00:16
+epoch [10/20] batch [5/6] time 0.178 (0.230) data 0.000 (0.054) loss 1.4805 (1.0892) acc 57.8125 (70.6250) lr 1.3090e-03 eta 0:00:14
+epoch [11/20] batch [5/6] time 0.171 (0.229) data 0.000 (0.058) loss 1.1885 (1.1361) acc 68.7500 (72.1875) lr 1.1564e-03 eta 0:00:12
+epoch [12/20] batch [5/6] time 0.172 (0.232) data 0.000 (0.061) loss 1.0518 (1.0772) acc 68.7500 (68.7500) lr 1.0000e-03 eta 0:00:11
+epoch [13/20] batch [5/6] time 0.172 (0.224) data 0.000 (0.053) loss 1.1475 (1.1397) acc 68.7500 (65.9375) lr 8.4357e-04 eta 0:00:09
+epoch [14/20] batch [5/6] time 0.175 (0.230) data 0.000 (0.057) loss 0.7788 (0.9097) acc 76.5625 (73.7500) lr 6.9098e-04 eta 0:00:08
+epoch [15/20] batch [5/6] time 0.183 (0.247) data 0.000 (0.068) loss 1.0244 (0.9792) acc 68.7500 (74.0625) lr 5.4601e-04 eta 0:00:07
+epoch [16/20] batch [5/6] time 0.177 (0.228) data 0.000 (0.052) loss 0.7935 (1.0657) acc 78.1250 (72.5000) lr 4.1221e-04 eta 0:00:05
+epoch [17/20] batch [5/6] time 0.171 (0.230) data 0.000 (0.060) loss 0.8408 (0.8310) acc 78.1250 (76.5625) lr 2.9289e-04 eta 0:00:04
+epoch [18/20] batch [5/6] time 0.175 (0.234) data 0.000 (0.061) loss 0.9316 (1.0509) acc 76.5625 (72.5000) lr 1.9098e-04 eta 0:00:03
+epoch [19/20] batch [5/6] time 0.171 (0.234) data 0.000 (0.058) loss 0.6699 (0.9541) acc 82.8125 (75.9375) lr 1.0899e-04 eta 0:00:01
+epoch [20/20] batch [5/6] time 0.177 (0.230) data 0.000 (0.058) loss 0.9224 (0.9185) acc 71.8750 (76.5625) lr 4.8943e-05 eta 0:00:00
+Checkpoint saved to output/caltech101/CoOp/rn50_4shots/nctx16_cscFalse_ctpend/seed2/prompt_learner/model.pth.tar-20
+Finish training
+Deploy the last-epoch model
+Evaluate on the *test* set
+=> result
+* total: 2,465
+* correct: 2,218
+* accuracy: 90.0%
+* error: 10.0%
+* macro_f1: 85.7%
+Elapsed: 0:00:36
+Setting fixed seed: 3
+***************
+** Arguments **
+***************
+backbone: 
+config_file: configs/trainers/CoOp/rn50.yaml
+dataset_config_file: configs/datasets/caltech101.yaml
+eval_only: False
+head: 
+load_epoch: None
+model_dir: 
+no_train: False
+opts: ['TRAINER.COOP.N_CTX', '16', 'TRAINER.COOP.CSC', 'False', 'TRAINER.COOP.CLASS_TOKEN_POSITION', 'end', 'DATASET.NUM_SHOTS', '4']
+output_dir: output/caltech101/CoOp/rn50_4shots/nctx16_cscFalse_ctpend/seed3
+resume: 
+root: ./
+seed: 3
+source_domains: None
+target_domains: None
+trainer: CoOp
+transforms: None
+************
+** Config **
+************
+DATALOADER:
+  K_TRANSFORMS: 1
+  NUM_WORKERS: 8
+  RETURN_IMG0: False
+  TEST:
+    BATCH_SIZE: 100
+    SAMPLER: SequentialSampler
+  TRAIN_U:
+    BATCH_SIZE: 32
+    N_DOMAIN: 0
+    N_INS: 16
+    SAME_AS_X: True
+    SAMPLER: RandomSampler
+  TRAIN_X:
+    BATCH_SIZE: 64
+    N_DOMAIN: 0
+    N_INS: 16
+    SAMPLER: RandomSampler
+DATASET:
+  ALL_AS_UNLABELED: False
+  CIFAR_C_LEVEL: 1
+  CIFAR_C_TYPE: 
+  NAME: Caltech101
+  NUM_LABELED: -1
+  NUM_SHOTS: 4
+  ROOT: ./
+  SOURCE_DOMAINS: ()
+  STL10_FOLD: -1
+  SUBSAMPLE_CLASSES: all
+  TARGET_DOMAINS: ()
+  VAL_PERCENT: 0.1
+INPUT:
+  COLORJITTER_B: 0.4
+  COLORJITTER_C: 0.4
+  COLORJITTER_H: 0.1
+  COLORJITTER_S: 0.4
+  CROP_PADDING: 4
+  CUTOUT_LEN: 16
+  CUTOUT_N: 1
+  GB_K: 21
+  GB_P: 0.5
+  GN_MEAN: 0.0
+  GN_STD: 0.15
+  INTERPOLATION: bicubic
+  NO_TRANSFORM: False
+  PIXEL_MEAN: [0.48145466, 0.4578275, 0.40821073]
+  PIXEL_STD: [0.26862954, 0.26130258, 0.27577711]
+  RANDAUGMENT_M: 10
+  RANDAUGMENT_N: 2
+  RGS_P: 0.2
+  RRCROP_SCALE: (0.08, 1.0)
+  SIZE: (224, 224)
+  TRANSFORMS: ('random_resized_crop', 'random_flip', 'normalize')
+MODEL:
+  BACKBONE:
+    NAME: RN50
+    PRETRAINED: True
+  HEAD:
+    ACTIVATION: relu
+    BN: True
+    DROPOUT: 0.0
+    HIDDEN_LAYERS: ()
+    NAME: 
+  INIT_WEIGHTS: 
+OPTIM:
+  ADAM_BETA1: 0.9
+  ADAM_BETA2: 0.999
+  BASE_LR_MULT: 0.1
+  GAMMA: 0.1
+  LR: 0.002
+  LR_SCHEDULER: cosine
+  MAX_EPOCH: 20
+  MOMENTUM: 0.9
+  NAME: sgd
+  NEW_LAYERS: ()
+  RMSPROP_ALPHA: 0.99
+  SGD_DAMPNING: 0
+  SGD_NESTEROV: False
+  STAGED_LR: False
+  STEPSIZE: (-1,)
+  WARMUP_CONS_LR: 1e-05
+  WARMUP_EPOCH: 1
+  WARMUP_MIN_LR: 1e-05
+  WARMUP_RECOUNT: True
+  WARMUP_TYPE: constant
+  WEIGHT_DECAY: 0.0005
+OUTPUT_DIR: output/caltech101/CoOp/rn50_4shots/nctx16_cscFalse_ctpend/seed3
+RESUME: 
+SEED: 3
+TEST:
+  COMPUTE_CMAT: False
+  EVALUATOR: Classification
+  FINAL_MODEL: last_step
+  NO_TEST: False
+  PER_CLASS_RESULT: False
+  SPLIT: test
+TRAIN:
+  CHECKPOINT_FREQ: 0
+  COUNT_ITER: train_x
+  PRINT_FREQ: 5
+TRAINER:
+  CDAC:
+    CLASS_LR_MULTI: 10
+    P_THRESH: 0.95
+    RAMPUP_COEF: 30
+    RAMPUP_ITRS: 1000
+    STRONG_TRANSFORMS: ()
+    TOPK_MATCH: 5
+  COCOOP:
+    CTX_INIT: 
+    N_CTX: 16
+    PREC: fp16
+  COOP:
+    CLASS_TOKEN_POSITION: end
+    CSC: False
+    CTX_INIT: 
+    N_CTX: 16
+    PREC: fp16
+  CROSSGRAD:
+    ALPHA_D: 0.5
+    ALPHA_F: 0.5
+    EPS_D: 1.0
+    EPS_F: 1.0
+  DAEL:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 0.5
+  DAELDG:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 0.5
+  DDAIG:
+    ALPHA: 0.5
+    CLAMP: False
+    CLAMP_MAX: 1.0
+    CLAMP_MIN: -1.0
+    G_ARCH: 
+    LMDA: 0.3
+    WARMUP: 0
+  DOMAINMIX:
+    ALPHA: 1.0
+    BETA: 1.0
+    TYPE: crossdomain
+  ENTMIN:
+    LMDA: 0.001
+  FIXMATCH:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 1.0
+  M3SDA:
+    LMDA: 0.5
+    N_STEP_F: 4
+  MCD:
+    N_STEP_F: 4
+  MEANTEACHER:
+    EMA_ALPHA: 0.999
+    RAMPUP: 5
+    WEIGHT_U: 1.0
+  MIXMATCH:
+    MIXUP_BETA: 0.75
+    RAMPUP: 20000
+    TEMP: 2.0
+    WEIGHT_U: 100.0
+  MME:
+    LMDA: 0.1
+  NAME: CoOp
+  SE:
+    CONF_THRE: 0.95
+    EMA_ALPHA: 0.999
+    RAMPUP: 300
+USE_CUDA: True
+VERBOSE: True
+VERSION: 1
+Collecting env info ...
+** System info **
+PyTorch version: 2.4.1+cu124
+Is debug build: False
+CUDA used to build PyTorch: 12.4
+ROCM used to build PyTorch: N/A
+
+OS: Debian GNU/Linux trixie/sid (x86_64)
+GCC version: (Debian 14.2.0-7) 14.2.0
+Clang version: 16.0.6 (27+b1)
+CMake version: version 3.30.5
+Libc version: glibc-2.40
+
+Python version: 3.9.19 (main, May  6 2024, 19:43:03)  [GCC 11.2.0] (64-bit runtime)
+Python platform: Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.40
+Is CUDA available: True
+CUDA runtime version: Could not collect
+CUDA_MODULE_LOADING set to: LAZY
+GPU models and configuration: GPU 0: NVIDIA GeForce RTX 4060 Ti
+Nvidia driver version: 566.03
+cuDNN version: Could not collect
+HIP runtime version: N/A
+MIOpen runtime version: N/A
+Is XNNPACK available: True
+
+CPU:
+Architecture:                       x86_64
+CPU op-mode(s):                     32-bit, 64-bit
+Address sizes:                      48 bits physical, 48 bits virtual
+Byte Order:                         Little Endian
+CPU(s):                             12
+On-line CPU(s) list:                0-11
+Vendor ID:                          AuthenticAMD
+Model name:                         AMD Ryzen 5 7500F 6-Core Processor
+CPU family:                         25
+Model:                              97
+Thread(s) per core:                 2
+Core(s) per socket:                 6
+Socket(s):                          1
+Stepping:                           2
+BogoMIPS:                           10380.29
+Flags:                              fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm
+Virtualization:                     AMD-V
+Hypervisor vendor:                  Microsoft
+Virtualization type:                full
+L1d cache:                          192 KiB (6 instances)
+L1i cache:                          192 KiB (6 instances)
+L2 cache:                           6 MiB (6 instances)
+L3 cache:                           32 MiB (1 instance)
+Vulnerability Gather data sampling: Not affected
+Vulnerability Itlb multihit:        Not affected
+Vulnerability L1tf:                 Not affected
+Vulnerability Mds:                  Not affected
+Vulnerability Meltdown:             Not affected
+Vulnerability Mmio stale data:      Not affected
+Vulnerability Retbleed:             Not affected
+Vulnerability Spec rstack overflow: Mitigation; safe RET
+Vulnerability Spec store bypass:    Mitigation; Speculative Store Bypass disabled via prctl and seccomp
+Vulnerability Spectre v1:           Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:           Mitigation; Retpolines, IBPB conditional, IBRS_FW, STIBP always-on, RSB filling, PBRSB-eIBRS Not affected
+Vulnerability Srbds:                Not affected
+Vulnerability Tsx async abort:      Not affected
+
+Versions of relevant libraries:
+[pip3] flake8==3.7.9
+[pip3] numpy==1.26.3
+[pip3] torch==2.4.1+cu124
+[pip3] torch-tb-profiler==0.4.3
+[pip3] torchaudio==2.4.1+cpu
+[pip3] torchvision==0.19.1+cu124
+[pip3] triton==3.0.0
+[conda] numpy                     1.26.3                   pypi_0    pypi
+[conda] torch                     2.4.1+cu124              pypi_0    pypi
+[conda] torch-tb-profiler         0.4.3                    pypi_0    pypi
+[conda] torchaudio                2.4.1+cpu                pypi_0    pypi
+[conda] torchvision               0.19.1+cu124             pypi_0    pypi
+[conda] triton                    3.0.0                    pypi_0    pypi
+        Pillow (10.2.0)
+
+Loading trainer: CoOp
+Loading dataset: Caltech101
+Reading split from /home/lkyu/AI-Learning/pattern-recognition/lab4/CoOp/caltech-101/split_zhou_Caltech101.json
+Creating a 4-shot dataset
+Creating a 4-shot dataset
+Saving preprocessed few-shot data to /home/lkyu/AI-Learning/pattern-recognition/lab4/CoOp/caltech-101/split_fewshot/shot_4-seed_3.pkl
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ----------
+Dataset    Caltech101
+# classes  100
+# train_x  400
+# val      400
+# test     2,465
+---------  ----------
+Loading CLIP (backbone: RN50)
+Building custom CLIP
+Initializing a generic context
+Initial context: "X X X X X X X X X X X X X X X X"
+Number of context words (tokens): 16
+Turning off gradients in both the image and the text encoder
+Loading evaluator: Classification
+No checkpoint found, train from scratch
+Initialize tensorboard (log_dir=output/caltech101/CoOp/rn50_4shots/nctx16_cscFalse_ctpend/seed3/tensorboard)
+epoch [1/20] batch [5/6] time 0.174 (0.565) data 0.000 (0.105) loss 2.5410 (2.6508) acc 48.4375 (42.1875) lr 1.0000e-05 eta 0:01:05
+epoch [2/20] batch [5/6] time 0.169 (0.228) data 0.000 (0.057) loss 2.2285 (1.9912) acc 50.0000 (55.3125) lr 2.0000e-03 eta 0:00:24
+epoch [3/20] batch [5/6] time 0.171 (0.222) data 0.000 (0.050) loss 1.9150 (1.8627) acc 56.2500 (54.3750) lr 1.9877e-03 eta 0:00:22
+epoch [4/20] batch [5/6] time 0.171 (0.225) data 0.000 (0.052) loss 1.6436 (1.5373) acc 62.5000 (61.5625) lr 1.9511e-03 eta 0:00:21
+epoch [5/20] batch [5/6] time 0.174 (0.242) data 0.000 (0.060) loss 1.5312 (1.3490) acc 62.5000 (64.6875) lr 1.8910e-03 eta 0:00:22
+epoch [6/20] batch [5/6] time 0.173 (0.245) data 0.000 (0.071) loss 1.2979 (1.4008) acc 68.7500 (65.9375) lr 1.8090e-03 eta 0:00:20
+epoch [7/20] batch [5/6] time 0.169 (0.225) data 0.000 (0.055) loss 1.4619 (1.1968) acc 64.0625 (68.7500) lr 1.7071e-03 eta 0:00:17
+epoch [8/20] batch [5/6] time 0.172 (0.218) data 0.000 (0.048) loss 1.2998 (1.2523) acc 60.9375 (64.3750) lr 1.5878e-03 eta 0:00:15
+epoch [9/20] batch [5/6] time 0.169 (0.236) data 0.000 (0.064) loss 1.2744 (1.1748) acc 70.3125 (68.7500) lr 1.4540e-03 eta 0:00:15
+epoch [10/20] batch [5/6] time 0.178 (0.228) data 0.000 (0.054) loss 1.2041 (1.2531) acc 67.1875 (66.2500) lr 1.3090e-03 eta 0:00:13
+epoch [11/20] batch [5/6] time 0.183 (0.245) data 0.000 (0.060) loss 1.4580 (1.3113) acc 56.2500 (63.4375) lr 1.1564e-03 eta 0:00:13
+epoch [12/20] batch [5/6] time 0.189 (0.244) data 0.000 (0.062) loss 0.9180 (1.0803) acc 75.0000 (70.9375) lr 1.0000e-03 eta 0:00:11
+epoch [13/20] batch [5/6] time 0.170 (0.239) data 0.000 (0.069) loss 1.1357 (1.2402) acc 78.1250 (65.6250) lr 8.4357e-04 eta 0:00:10
+epoch [14/20] batch [5/6] time 0.172 (0.245) data 0.000 (0.073) loss 0.9419 (1.1611) acc 75.0000 (69.3750) lr 6.9098e-04 eta 0:00:09
+epoch [15/20] batch [5/6] time 0.172 (0.251) data 0.000 (0.056) loss 0.9966 (1.0968) acc 73.4375 (70.0000) lr 5.4601e-04 eta 0:00:07
+epoch [16/20] batch [5/6] time 0.171 (0.224) data 0.000 (0.053) loss 1.0752 (1.0406) acc 67.1875 (70.6250) lr 4.1221e-04 eta 0:00:05
+epoch [17/20] batch [5/6] time 0.175 (0.224) data 0.000 (0.050) loss 1.1367 (1.1880) acc 73.4375 (68.7500) lr 2.9289e-04 eta 0:00:04
+epoch [18/20] batch [5/6] time 0.173 (0.223) data 0.000 (0.051) loss 1.3037 (1.1990) acc 68.7500 (67.1875) lr 1.9098e-04 eta 0:00:02
+epoch [19/20] batch [5/6] time 0.170 (0.227) data 0.000 (0.054) loss 1.0020 (1.0925) acc 68.7500 (68.4375) lr 1.0899e-04 eta 0:00:01
+epoch [20/20] batch [5/6] time 0.172 (0.234) data 0.000 (0.057) loss 1.0146 (1.1575) acc 68.7500 (67.5000) lr 4.8943e-05 eta 0:00:00
+Checkpoint saved to output/caltech101/CoOp/rn50_4shots/nctx16_cscFalse_ctpend/seed3/prompt_learner/model.pth.tar-20
+Finish training
+Deploy the last-epoch model
+Evaluate on the *test* set
+=> result
+* total: 2,465
+* correct: 2,211
+* accuracy: 89.7%
+* error: 10.3%
+* macro_f1: 85.4%
+Elapsed: 0:00:36
+89.6

@@ -1,0 +1,417 @@
+%!TEX program = xelatex
+% 完整编译: xelatex -> biber/bibtex -> xelatex -> xelatex
+\documentclass[lang=cn,a4paper,founder,bibend=bibtex,citestyle=gb7714-2015, bibstyle=gb7714-2015]{elegantpaper}
+\ExecuteBibliographyOptions{sorting=gb7714-2015}
+
+\title{模式识别与机器学习实验一：logisitic regression\\实验报告} % 标题
+\author{姓名：韩律元 \\学号：2022111817} % 作者
+\institute{} % 机构
+
+\version{} % 版本，可不写（删去本行）
+
+\date{\zhdate{2024/09/13}} % 日期
+
+% 本文档命令
+\usepackage{array}
+\usepackage{float} % 使图片表格支持精确位置
+\usepackage{listings} % 代码 
+\newcommand{\ccr}[1]{\makecell{{\color{#1}\rule{1cm}{1cm}}}}
+\usepackage{hyperref} 
+\setlength{\parskip}{0.5em}
+
+\addbibresource[location=local]{reference.bib} % 参考文献，不要删除
+
+\begin{document}
+
+\maketitle
+
+% \begin{abstract} % 摘要
+
+% 	\keywords{} % 关键词
+% \end{abstract}
+
+\section{实验目的} % 章节
+
+此次实验的目的是通过手动实现逻辑回归算法来对给定的数据集进行分类，从而深入理解逻辑回归的数学原理和实现过程。实验通过实践加深对逻辑回归模型构建、训练以及评估的理解，特别是对于二分类和多分类问题的处理方法。在处理更复杂的数据集时，构造高维特征，并尝试有无L2正则化项的逻辑回归，以观察正则化对模型性能的影响。通过对比有无正则化项的分类结果，实验旨在展示正则化在防止过拟合中的重要作用。实验实现了模型的训练和预测，特别关注了模型的准确率评估。
+
+\section{实验内容}
+
+\subsection{实验任务}
+
+\begin{enumerate}
+	\item 对提供的两组数据 logistic\_data1.csv , logisitic\_data2.csv通过逻辑回归进行分类，找出决策面。
+
+	      其中，数据 1 只需找出线性决策面即可。数据 2 需使用$x_0$,$x_1$两个特征构造高维特征，并分别尝试无正则化和加入 L2 正则项来查找决策面，对比有无正则项时的分类难度和结果。绘图时可根据参考代码中的画图代码进行绘制。
+
+	\item 对提供的鸢尾花数据集通过逻辑回归进行分类。在训练集iris\_train.csv上训练决策面，并在测试集iris\_test.csv上执行分类任务，得到准确率。
+\end{enumerate}
+
+\subsection{实验要求}
+
+\begin{enumerate}
+	\item 基于 python，手动实现 logistic regression 过程。
+	\item 对 logistic\_data1.csv , logisitic\_data2.csv 通过给出的画图代码示例绘出包含数据分类结果和决策面的图像。
+
+	      如果data2难以绘制决策面，只给出分类结果和真实类别的对比图也可以。同时对data2有无正则项的分类结果进行对比，并对结果给出解释。
+\end{enumerate}
+
+\section{实验环境}
+
+Windows 11; WSL Debian; python 3.9; vscode
+
+\section{实验过程、结果及分析}
+
+\subsection{数据集1}
+\subsubsection{实现过程}
+为了手动实现Logistic Regression并找到线性决策面，需要以下步骤：
+\begin{enumerate}
+	\item \textbf{准备数据：}数据集包含三列，前两列是二维数据的分量，第三列是类别标签。需要将其加载并划分为输入特征（二维数据）和标签（类别）。
+
+	      \begin{lstlisting}[language=python]
+			# 加载数据
+			data = pd.read_csv("data/logistic_data1.csv")
+			X = data.iloc[:, 0:2].values  # 提取前两列作为特征
+			y = data.iloc[:, 2].values  # 第三列作为类别标签
+		\end{lstlisting}
+	\item \textbf{数据标准化：}在训练模型前，需要对数据进行标准化，这可以加速梯度下降的收敛。
+
+	      \qquad 数据标准化是对原始数据进行处理，使其均值为0，标准差为1。这种处理方式被称为 z-score normalization，可以将不同特征缩放到同一数量级。这有助于加速梯度下降等优化算法的收敛，特别是当各特征的数值范围差异较大时。
+
+	      \qquad 标准化的公式是： 对于每个特征$X_i$, 计算其均值$\mu_i$和标准差$\sigma_i$，标准化后的值为：$$X_{scaled}=\frac{X_i-\mu_i}{\sigma_i}$$
+
+	      \qquad 数据标准化可以避免特征值的量级差异导致模型不稳定、加速梯度下降的收敛速度、避免偏置模型。
+
+	      \qquad 具体实现如下：
+
+	      \begin{lstlisting}[language=python]
+			# 导入 StandardScaler 类
+			from sklearn.preprocessing import StandardScaler
+
+			# 创建 StandardScaler 对象
+			scaler = StandardScaler()
+
+			# 将二维特征 X 进行标准化处理
+			X_scaled = scaler.fit_transform(X)
+			\end{lstlisting}
+
+
+	\item \textbf{定义sigmoid函数：}Logistic Regression的核心是sigmoid函数，sigmoid函数的数学表达为$\displaystyle\frac{1}{1+e^{-z}}$，可以将任意实数转换为(0, 1)之间的值，用于表示类别概率。
+	\item \textbf{定义损失函数（交叉熵损失）：}用于度量预测值与真实值的误差。
+	\item \textbf{使用梯度下降优化权重：}魔性训练代码的核心是手动实现梯度下降优化过程来调整权重，以最小化损失函数。
+
+	      \qquad 梯度下降是一种迭代优化算法，用于通过不断调整参数来最小化损失函数。在 Logistic Regression 中，我们使用 交叉熵损失函数 来度量模型预测值和真实值之间的差异：
+	      $$J(\theta)=-{\frac{1}{m}}\sum_{i=1}^{m}\left[y^{(i)}\log(h_{\theta}(x^{(i)}))+(1-y^{(i)})\log(1-h_{\theta}(x^{(i)}))\right]$$
+	      \qquad 其中，$m$表示样本数，$y^{(i)}$表示第$i$个样本的真实类别，$h_{\theta}(x^{(i)})$表示第$i$个样本的预测概率（通过 sigmoid 函数得到）。
+	      \qquad 为了最小化损失函数 $J(\theta)$，我们使用梯度下降算法来迭代更新参数 $\theta$：
+	      $$\theta=\theta-\alpha\frac{\partial J(\theta)}{\partial\theta}$$
+	      \qquad 其中，$\alpha$表示学习率，控制更新步长,$\displaystyle\frac{\partial J(\theta)}{\partial\theta}$表示损失函数对参数的梯度。
+
+	      \qquad 具体实现如下：
+	      \begin{lstlisting}[language=python]
+			# 梯度下降算法实现Logistic Regression
+			def logistic_regression(X, y, learning_rate, iterations):
+				X = np.hstack((np.ones((X.shape[0], 1)), X))  # 增加偏置项
+				theta = np.zeros(X.shape[1])  # 初始化权重
+			
+				for i in range(iterations):
+					z = np.dot(X, theta)
+					# z = y*theta[2] + x*theta[1] + theta[0]
+					# 画图的时候令 z = 0，则可视为直线 y = (theta[0] + theta[1]*x)/theta[2]
+					h = sigmoid(z)
+					gradient = np.dot(X.T, (h - y)) / y.size  # 计算梯度
+					theta -= learning_rate * gradient  # 更新权重
+			
+					if (i + 1) % 100 == 0:  # 每100次迭代打印损失
+						print(f"Iteration {i+1}, loss: {loss(h, y)}")
+				print(theta)
+				return theta
+			\end{lstlisting}
+
+	      \qquad 值得注意的是，算法增加一个 偏置项（bias term），也就是将 $x_0=1$加入到特征矩阵中，使得模型可以学到一个常数偏移值。这样做的目的是让模型更灵活，不再局限于原点。
+	\item \textbf{预测与决策边界：}在训练完成后，通过线性模型进行预测，并找到决策边界并使用matplotlib进行可视化输出。
+
+	      \qquad 绘图实现如下：
+	      \begin{lstlisting}[language=python]
+			# 画出决策边界
+			def plot_decision_boundary(theta, X, y):
+				plt.figure(figsize=(8, 6))
+				plt.scatter(X[:, 0], X[:, 1], c=y, cmap=plt.cm.Set1)
+
+				x_values = [np.min(X[:, 0] - 0.5), np.max(X[:, 1] + 0.5)]
+				y_values = -(theta[0] + np.dot(theta[1], x_values)) / theta[2]
+				plt.plot(x_values, y_values, label="Decision Boundary")
+
+				plt.xlabel("Feature 1")
+				plt.ylabel("Feature 2")
+				# plt.legend(["class 0", "class 1"])
+				plt.show()
+
+		\end{lstlisting}
+\end{enumerate}
+\subsubsection{实验结果}
+运行代码，输出每100步的平均损失和最终的theta各项权重：
+
+\begin{lstlisting}
+			Iteration 100, loss: 0.31210799692975927
+			Iteration 200, loss: 0.26250115237840427
+			Iteration 300, loss: 0.24236237343641864
+			Iteration 400, loss: 0.23135318871357946
+			Iteration 500, loss: 0.22444831188418182
+			Iteration 600, loss: 0.21975861608888667
+			Iteration 700, loss: 0.21640305601307364
+			Iteration 800, loss: 0.21391210129219534
+			Iteration 900, loss: 0.2120116462466348
+			Iteration 1000, loss: 0.21053069022352222
+			[1.2713074  3.04859891 2.81285428]
+			\end{lstlisting}
+
+绘制决策边界：
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{image/logistic_data1.png}
+	\caption{数据集1的决策面和分类结果}
+\end{figure}
+
+\subsubsection{结果分析}
+
+可以看到，数据集1的决策面是一个直线，即$h_{\theta}(x)=\theta_0+\theta_1x_1$，分类效果准确穿过了两种样本点在坐标平面中直观形成的边界，仅有少数边界上的点没有正确分类，符合正常线性回归拟合的效果，说明模型分类结果较为理想。
+
+
+\subsection{数据集2} % 子章节
+
+数据 2 需使用$x_0$,$x_1$两个特征构造高维特征，并分别尝试无正则化和加入 L2 正则项来查找决策面，对比有无正则项时的分类难度和结果。
+
+使用代码中用于直接打印样本分布的代码“show\_data.py”进行样本分布的预览，可以帮助制订构造何种高维函数进行特征学习。
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{image/show_data2.png}
+	\caption{数据集2的样本预览}
+
+\end{figure}
+
+明显的，两种样本点呈现出\textbf{椭圆分界面}，这意味着我们需要构造形如$z=ax^2+by^2+cxy+dx+ey$的高维函数进行特征学习。
+
+\subsubsection{实现过程}
+
+整体过程与数据集1相同，尤其是对theta进行学习和更新的函数具有通用性。只是在构造高维特征时，使用了$z=ax^2+by^2+cxy+dx+ey$的高维函数。这要求在数据预处理时，需要基于数据集仅有的$x,y$构造$x^2,y^2,xy$三个特征，并将其作为新的特征矩阵。
+
+\begin{lstlisting}[language=python]
+	# 特征扩展
+	X = np.column_stack((X[:, 0], X[:, 1], X[:, 0] ** 2, X[:, 1] ** 2, X[:, 0] * X[:, 1]))
+	y = data.iloc[:, 2].values  # 第三列作为类别标签
+\end{lstlisting}
+
+实验要求实验二需先后使用无正则化项和加入L2正则项，对比两种情况下的分类结果，因此要对模型结果进行科学的评估。这里我们引入数据集的划分方法，将数据集划分为训练集和测试集，并使用训练集训练模型，使用测试集评估模型的准确率。
+
+\begin{lstlisting}[language=python]
+	# 划分数据集，70%用于训练，30%用于测试
+	X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+		)
+	\end{lstlisting}
+
+正则化方法是机器学习模型训练中的一种技术，目的是防止模型过拟合（即模型在训练集上表现得很好，但在新数据上表现不佳）。正则化通过向模型的损失函数中添加某种约束或惩罚项，来限制模型的复杂度，使其在数据上的表现更为鲁棒，尤其是对于噪声和未见过的数据。
+
+L2正则化，也称为 Ridge Regression，是最常见的正则化方法之一。L2正则化在损失函数中增加了模型参数权重的平方和作为惩罚项。这意味着它会惩罚权重参数变得过大，从而鼓励模型选择较小的权重，从而降低模型的复杂度。数学上，假设模型的损失函数为$J(\theta)$，L2正则化的损失函数为	$\displaystyle J(\theta)+\lambda\sum_{i=1}^{n}\theta_i^2$，其中$\lambda$是正则化参数，控制正则化项的强度。
+
+为训练过程添加L2正则化项，需要对损失函数进行修改，使得模型在训练过程中更加关注模型参数的平方和。
+
+\begin{lstlisting}[language=python]
+	# 定义损失函数（交叉熵损失 + L2正则化）
+	def loss(h, y, theta, lambda_):
+		# 交叉熵损失
+		cross_entropy = (-y * np.log(h) - (1 - y) * np.log(1 - h)).mean()
+		# L2正则化项，跳过theta[0] (偏置项)， 不对偏置项进行正则化
+		l2_reg = (lambda_ / 2) * np.sum(theta[1:] ** 2)
+		return cross_entropy + l2_reg
+	\end{lstlisting}
+随后还要在梯度更新的过程中加入L2正则化项的梯度，即：
+
+\begin{lstlisting}[language=python]
+	# 计算梯度（包含L2正则化项，但不对偏置项theta[0]进行正则化）
+    gradient = (
+            np.dot(X.T, (h - y)) / y.size + lambda_ * np.append(0, theta[1:]) / y.size
+        )
+		\end{lstlisting}
+训练完后，使用以下代码对测试集进行预测，并计算准确率。
+
+\begin{lstlisting}[language=python]
+	# 预测函数，使用训练好的theta对数据进行预测
+	def predict(X, theta):
+		X = np.hstack((np.ones((X.shape[0], 1)), X))  # 为输入数据增加偏置项
+		probabilities = sigmoid(np.dot(X, theta))  # 计算每个数据点的概率
+		return probabilities >= 0.5  # 根据概率是否大于0.5，返回类别标签
+
+
+	# 使用测试集进行预测
+	y_pred = predict(X_test_scaled, theta)
+
+	# 计算准确率
+	correct = np.sum(y_pred == y_test)
+	incorrect = np.sum(y_pred != y_test)
+	\end{lstlisting}
+
+\subsubsection{实验结果} % 下一级子章节
+
+对于无正则化项和加入L2正则化项的两种情况，均使用学习率0.001，迭代次数100000进行训练，并使用测试集进行预测，计算准确率。其中，分类结果和真实类别的对比结果由predit函数输出，准确率由correct和incorrect变量进行统计得出。
+
+无正则项训练结果：
+\begin{lstlisting}
+	...
+	Iteration 100000, loss: 0.3442976424194612
+	theta: [-0.3481562   1.14582431  1.78907791 -2.4142864  -2.43458203 -1.1964538 ]
+	Test Result: Correct: 29, Incorrect: 7
+	Accuracy: 0.8055555555555556
+	\end{lstlisting}
+
+加入L2正则项训练结果：
+\begin{lstlisting}
+	...
+	Iteration 100000, loss: 0.38846618379120057
+	theta: [-0.34760229  1.14240674  1.78457226 -2.40933676 -2.42887045 -1.19316144]
+	Test Result: Correct: 29, Incorrect: 7
+	Accuracy: 0.8055555555555556
+	\end{lstlisting}
+
+\subsubsection{结果分析}
+对比可见，在训练集上，L2正则后的loss值平均更高，这是在训练过程中惩罚模型参数的结果，使得模型更加关注模型参数的平方和，从而更加鲁棒。在较小的测试集上，两者的分类结果相同，这是由于测试集较小，无法体现两种方法之间细微的差别，但理论上加入L2正则项的模型更为鲁棒，更适合处理噪声和未见过的数据。
+
+值得注意的是，具有L2正则的模型学习率和轮数以及正则化系数有较高的要求，实际调参得到了以下结论：
+\begin{enumerate}
+	\item 正则系数要尽量小，否则会导致模型梯度更新过于激进，出现大量波动；
+	\item 学习率和轮数要适当，具有L2正则项的模型，轮数过大时会导致loss值反而增大。
+\end{enumerate}
+
+\subsection{iris数据集}
+
+要求对提供的鸢尾花数据集通过逻辑回归进行分类。在训练集iris\_train.csv上训练决策面，并在测试集iris\_test.csv上执行分类任务，得到准确率。
+\subsubsection{实现过程}
+根据给出的iris数据集，我们可以发现，iris数据集是具有四个特征的多分类问题，因此我们选择直接对其构造低维度特征。同时，鸢尾花分类属于多分类问题，对于多分类问题，由于sigmod函数输出的0~1之间的概率值，无法直接用于多分类。因此我们我们改用softmax函数，因为Softmax能够处理多分类问题。针对这一改动，对应地，我们还需将原数据集中标注为0、1、2的类别标签转换为one-hot编码。同时，多分类问题需要使用交叉熵损失，结合Softmax输出计算损失。
+
+One-Hot编码将标签转为一个向量，其中该向量中只有对应类别的位置为1，其他位置全为0。模型的输出（如Softmax函数）会给出每个类别的概率分布，例如 [0.7, 0.2, 0.1]，表示样本属于类别0的概率是70\%，类别1的概率是20\%，类别2的概率是10\%。交叉熵损失函数需要将模型输出的概率分布与One-Hot编码的标签进行匹配，计算预测结果与真实标签的差异。One-Hot编码帮助我们计算每个样本属于某一类别的损失。One-Hot编码还简化了交叉熵损失的数学表达式和梯度计算。具体来说，交叉熵损失函数通过One-Hot编码可以简洁地表示为：
+$${Cross}{Entropy}=-\sum_{i}y_{i}\log(p_{i})$$
+
+其中，$y_i$是One-Hot编码的标签，$p_i$是模型对类别$i$的预测概率。$p_i$是模型对类别$i$的预测概率。因为只有正确类别的标签为1，其余类别的标签为0，所以最终只计算与真实类别相关的部分。这使得交叉熵损失和其梯度在实现上非常高效。
+
+此部分代码实现如下：
+
+\begin{lstlisting}[language=python]
+	# Softmax函数
+	def softmax(z):
+		exp_z = np.exp(z - np.max(z, axis=1, keepdims=True))  # 为了数值稳定性，减去最大值
+		return exp_z / np.sum(exp_z, axis=1, keepdims=True)
+
+
+	# 损失函数（交叉熵损失）
+	def cross_entropy_loss(h, y):
+		return -np.mean(np.sum(y * np.log(h + 1e-8), axis=1))  # 1e-8是为了防止log(0)
+	\end{lstlisting}
+
+此外。代码实现了对loss值的变化进行matplot图形化直观展示，实现如下：
+
+\begin{lstlisting}[language=python]
+	# 梯度下降算法实现多分类Logistic Regression
+	def logistic_regression(X, y, learning_rate, iterations, num_classes):
+		X = np.hstack((np.ones((X.shape[0], 1)), X))  # 增加偏置项
+		theta = np.zeros((X.shape[1], num_classes))  # 初始化权重
+		loss_values = []  # 用于存储损失值
+		iterations_list = []  # 用于存储迭代次数
+
+		for i in range(iterations):
+			z = np.dot(X, theta)
+			h = softmax(z)
+			gradient = np.dot(X.T, (h - y)) / y.shape[0]  # 计算梯度
+			theta -= learning_rate * gradient  # 更新权重
+
+			# 每10000次迭代记录一次损失
+			if (i + 1) % 10000 == 0:
+				current_loss = cross_entropy_loss(h, y)
+				loss_values.append(current_loss)
+				iterations_list.append(i + 1)
+				print(f"Iteration {i+1}, loss: {current_loss}")
+
+		# 绘制损失值随迭代次数变化的图像
+		plt.figure(figsize=(10, 6))
+		plt.plot(iterations_list, loss_values, label="Loss")
+
+		# 在每25000次迭代的倍数上显示损失值
+		for iteration, loss in zip(iterations_list, loss_values):
+			if iteration % 25000 == 0:
+				plt.text(iteration, loss, f"{loss:.4f}", fontsize=10, ha="right")
+
+		plt.xlabel("Iterations")
+		plt.ylabel("Loss")
+		plt.title("Loss over Iterations")
+		plt.legend()
+		plt.show()
+
+		print("Final theta:", theta)
+		return theta
+\end{lstlisting}
+
+\subsubsection{实验结果}
+
+根据代码进行训练和测试，代码可以输出每20000次迭代的损失值、训练好的模型参数以及测试集上进行预测的准确率。
+
+\begin{lstlisting}
+	lkyu@lkyu:~/AI-Learning/pattern-recognition/lab1$ python -u "/home/lkyu/AI-Learning/pattern-recognition/lab1/iris.py"
+	Iteration 10000, loss: 0.05571423535819551
+	Iteration 20000, loss: 0.04943919463900397
+	Iteration 30000, loss: 0.047286702822720204
+	Iteration 40000, loss: 0.0462521022444409
+	Iteration 50000, loss: 0.045671307739692746
+	Iteration 60000, loss: 0.04531421981601049
+	Iteration 70000, loss: 0.045081021352682264
+	Iteration 80000, loss: 0.04492199291418918
+	Iteration 90000, loss: 0.044809920251813434
+	Iteration 100000, loss: 0.044728850925240135
+	Iteration 110000, loss: 0.044668934742921704
+	Iteration 120000, loss: 0.04462383652047996
+	Iteration 130000, loss: 0.04458934620531363
+	Iteration 140000, loss: 0.044562589944557966
+	Iteration 150000, loss: 0.04454156163532595
+	Iteration 160000, loss: 0.04452483415338497
+	Iteration 170000, loss: 0.04451137563087912
+	Iteration 180000, loss: 0.044500429377585984
+	Iteration 190000, loss: 0.04449143355817282
+	Iteration 200000, loss: 0.04448396637116852
+	Final theta: [[-0.14872743  7.69437672 -7.54564928]
+	[-3.34344847  3.19806905  0.14537942]
+	[ 3.95814266 -1.66064706 -2.2974956 ]
+	[-6.57366759 -3.91598228 10.48964986]
+	[-6.57907779 -2.62889071  9.2079685 ]]
+	Test Accuracy: 0.9777777777777777
+\end{lstlisting}
+
+loss值在迭代中的变化图如下：
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{image/iris.png}
+	\caption{loss值随迭代次数变化的图像}
+\end{figure}
+
+\subsubsection{结果分析}
+
+通过实验结果可以看出，Logistic Regression模型在iris训练集上的最终loss值仅有0.04，在测试集上的准确率达到了97.78\%，实现了较为精准的鸢尾花分类，达成了实验目标。
+
+\section{总结}
+
+本实验中使用Python语言实现了Logistic Regression模型，学习了线性回归模型的基本原理，会使用基本特征构造高维特征，可以进行二分类任务和多分类任务的分类。并最后使用iris数据集进行了实践，达到了较高的准确率。
+
+% \begin{figure}[H] % 图片，替换example.png, H是精确位置
+% 	\centering
+% 	\includegraphics[width=0.9\textwidth]{example.png}
+% \end{figure}
+
+% 参考文献
+\nocite{*}
+\printbibliography[heading=bibintoc, title=\ebibname]
+
+\appendix
+%\appendixpage
+\addappheadtotoc
+
+\end{document}
